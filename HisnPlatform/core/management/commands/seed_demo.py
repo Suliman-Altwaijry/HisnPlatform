@@ -34,6 +34,6 @@ class Command(BaseCommand):
             build(consultant)
 
         self.stdout.write(self.style.SUCCESS(
-            "Demo ready: %s and %s; users demo-owner, demo-analyst, demo-viewer, demo-consultant. Enter from /demo/."
+            "Demo ready: %s and %s; users demo-owner, demo-viewer, demo-consultant. Enter from /demo/."
             % (COMPANY, CLINIC)
         ))

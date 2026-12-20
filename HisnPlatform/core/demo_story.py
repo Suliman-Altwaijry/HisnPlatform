@@ -49,6 +49,28 @@ STAFF = [  # name, department, opened, clicked, reported (hours after delivery; 
     ("Turki Al-Shammari", "Finance", 3, None, 3),
 ]
 
+# A later, focused practice round. HR clicked the most; IT reported almost everything.
+FOLLOWUP_STAFF = [  # name, department, opened, clicked, reported (hours after delivery; None = did not)
+    ("Reem Al-Shehri", "HR", 1, 2, None),
+    ("Latifa Al-Harbi", "HR", 1, 1, None),
+    ("Maha Al-Dossari", "HR", 2, 3, None),
+    ("Yazeed Al-Otaibi", "HR", 2, 4, None),
+    ("Sahar Al-Qahtani", "HR", 3, None, 4),
+    ("Lama Al-Zahrani", "IT", 1, None, 1),
+    ("Tariq Al-Mutairi", "IT", 1, None, 1),
+    ("Nasser Al-Ghamdi", "IT", 2, None, 2),
+    ("Faisal Al-Shammari", "IT", 1, None, 2),
+    ("Khalid Al-Rashidi", "IT", 1, 5, None),
+    ("Sara Al-Subaie", "Finance", 2, None, 3),
+    ("Turki Al-Malki", "Finance", 3, 4, None),
+    ("Noura Al-Juhani", "Finance", 2, None, None),
+    ("Mona Al-Asmari", "Procurement", 2, 3, None),
+    ("Hind Al-Harthi", "Procurement", 1, None, 2),
+    ("Majed Al-Zahrani", "Procurement", None, None, None),
+    ("Abeer Al-Enezi", "Marketing", 2, 3, None),
+    ("Omar Al-Harbi", "Marketing", 1, None, None),
+]
+
 DEVICES = [
     "Abdulrahman - ThinkPad", "Lama - ThinkPad", "Turki - Finance PC", "Sara - Finance PC",
     "Noura - Procurement laptop", "Omar - Projects laptop", "Faisal - Tenders laptop", "Hind - Reception PC",
@@ -274,6 +296,22 @@ def build(consultant):
         after = lambda hours: sent + timedelta(hours=hours) if hours is not None else None  # noqa: E731
         Target.objects.create(campaign=campaign, email=email, name=name, department=department, delivered_at=sent,
                               opened_at=after(opened), clicked_at=after(clicked), reported_at=after(reported))
+
+    # I2. Week 11: a focused follow-up round. HR clicked the most; IT reported almost every message.
+    followup_sent = _local(4, 9, 30)
+    with at(_local(5, 15, 0)):
+        followup = Campaign.objects.create(
+            organization=dnc, name="Payroll update: confirm your bank details",
+            template_code=Campaign.Template.CEO_REQUEST, language=Campaign.Language.ARABIC,
+            difficulty=Campaign.Difficulty.HARD, scheduled_at=followup_sent,
+            status=Campaign.Status.DONE, created_by=owner, acknowledged=True, acknowledged_at=_local(5, 15, 0))
+    for name, department, opened, clicked, reported in FOLLOWUP_STAFF:
+        first, last = name.lower().split(" ", 1)
+        email = f"{first[0]}.{last.replace('al-', 'al')}@{MAIN}"
+        after = lambda hours: followup_sent + timedelta(hours=hours) if hours is not None else None  # noqa: E731
+        Target.objects.create(campaign=followup, email=email, name=name, department=department,
+                              delivered_at=followup_sent, opened_at=after(opened),
+                              clicked_at=after(clicked), reported_at=after(reported))
 
     # J. Week 9: DMARC moves to quarantine; the old PHP banner and TLS 1.0 are gone.
     with at(_local(18, 10, 30)):

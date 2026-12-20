@@ -40,9 +40,18 @@ class DemoStoryTests(TestCase):
 
     def test_story_includes_the_team_work(self):
         company = Organization.objects.get(name=COMPANY)
-        targets = Target.objects.filter(campaign__organization=company)
-        self.assertEqual(targets.count(), 14)
-        self.assertEqual(targets.filter(clicked_at__isnull=False).count(), 3)
+        first_round = Target.objects.filter(campaign__organization=company,
+                                            campaign__name="Delivery on hold: confirm your address")
+        self.assertEqual(first_round.count(), 14)
+        self.assertEqual(first_round.filter(clicked_at__isnull=False).count(), 3)
+        follow_up = Target.objects.filter(campaign__organization=company,
+                                          campaign__name="Payroll update: confirm your bank details")
+        hr = follow_up.filter(department="HR")
+        it = follow_up.filter(department="IT")
+        # HR clicked the most; IT clicked the least and reported the most.
+        self.assertEqual(hr.filter(clicked_at__isnull=False).count(), 4)
+        self.assertEqual(it.filter(clicked_at__isnull=False).count(), 1)
+        self.assertEqual(it.filter(reported_at__isnull=False).count(), 4)
         ticket = Ticket.objects.get(organization=company, status=Ticket.Status.CLOSED)
         self.assertEqual(ticket.status, Ticket.Status.CLOSED)
         self.assertEqual(ticket.payout.commission_halalas, ticket.quote_halalas // 5)

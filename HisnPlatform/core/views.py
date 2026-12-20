@@ -24,8 +24,7 @@ from domains.models import CheckRun
 from findings.models import Finding, FindingEvent
 from organizations.tenancy import SESSION_KEY, workspace_required
 
-DEMO_USERS = {"owner": "demo-owner", "analyst": "demo-analyst", "viewer": "demo-viewer",
-              "consultant": "demo-consultant"}
+DEMO_USERS = {"owner": "demo-owner", "viewer": "demo-viewer", "consultant": "demo-consultant"}
 
 
 def _pricing_context():
