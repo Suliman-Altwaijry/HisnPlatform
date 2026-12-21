@@ -50,6 +50,8 @@ def schedule_due(now=None):
             enqueue("weekly_summary", organization, {}, dedupe_key=f"weekly:{organization.pk}:{day}")
             counts["weekly_summaries"] += 1
     counts["exceptions"] = expire_exceptions(now) or 0
+    # Webhooks can be missed; a daily look at Moyasar keeps every plan honest.
+    enqueue("reconcile_subscriptions", None, {}, dedupe_key=f"reconcile:{day}")
     enqueue("staff_expire_invitations", None, {}, dedupe_key=f"staff-invitations:{day}")
     if flag_enabled("mailguard"):
         from mailguard.jobs import schedule_polls

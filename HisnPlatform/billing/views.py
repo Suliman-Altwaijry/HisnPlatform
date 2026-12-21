@@ -25,16 +25,19 @@ WEBHOOK_MAX_BYTES = 64 * 1024
 
 
 def _open_subscription(organization):
+    services.retire_test_subscriptions(organization)
     return organization.subscriptions.filter(status__in=["initiated", "trialing", "active", "past_due", "paused"]).first()
 
 
 @workspace_required()
 def index(request):
     organization = request.organization
+    subscription = _open_subscription(organization)
     return render(request, "billing/index.html", {
         "current_plan": entitlements.plan_for(organization),
         "plans": PLANS,
-        "subscription": _open_subscription(organization),
+        "subscription": subscription,
+        "resume_url": _unpaid_checkout_url(subscription),
         "payments": PaymentRecord.objects.filter(organization=organization)[:10],
         "orders": organization.checkout_orders.all()[:5],
         "billing_ready": moyasar.is_configured(),
@@ -48,6 +51,25 @@ def index(request):
     })
 
 
+def _unpaid_checkout_url(subscription):
+    """Moyasar's page for a sign-up that was started but not paid; it stays open for 24 hours."""
+    if subscription is None or subscription.synthetic or subscription.status != Subscription.Status.INITIATED:
+        return ""
+    order = subscription.orders.exclude(checkout_url="").order_by("-pk").first()
+    return order.checkout_url if order else moyasar.checkout_url_for({"id": subscription.provider_id})
+
+
+def _settle_unpaid(subscription, plan_code):
+    """Make room for a new checkout. Returns the page to resume, or "" when the old sign-up has ended."""
+    subscription = services.reconcile(subscription)
+    url = _unpaid_checkout_url(subscription)
+    if not url or subscription.plan_code == plan_code:
+        return url
+    data = moyasar.abandon_subscription(subscription.provider_id)
+    services.apply_status(subscription, data.get("status", ""))
+    return ""
+
+
 @owner_required
 def checkout(request, plan_code):
     plan = PLANS_BY_CODE.get(plan_code)
@@ -58,7 +80,17 @@ def checkout(request, plan_code):
         messages.info(request, _("Demo workspaces use simulated billing events. No payment is ever taken."))
         return redirect("billing:index")
     current = _open_subscription(organization)
-    if current:
+    if request.method == "POST" and _unpaid_checkout_url(current):
+        try:
+            resume_url = _settle_unpaid(current, plan.code)
+        except moyasar.MoyasarError as error:
+            logger.warning("unpaid checkout could not be settled: %s", error.code)
+            messages.error(request, _("The payment page could not be opened. Nothing was charged. Try again later."))
+            return redirect("billing:index")
+        if resume_url:
+            return redirect(resume_url)
+        current = _open_subscription(organization)
+    if current and not _unpaid_checkout_url(current):
         messages.info(request, _("This workspace already has a subscription. Cancel it before choosing another plan."))
         return redirect("billing:index")
     ready = moyasar.is_configured(plan_code)

@@ -23,8 +23,9 @@
           {% if subscription.status == "past_due" %}<p class="small text-danger mb-1">{% translate "The last payment failed. Paid features are paused until Moyasar confirms a payment." %}</p>{% endif %}
           {% if is_owner %}
             <div class="d-flex flex-wrap gap-2 mt-2">
+              {% if resume_url %}<a class="btn btn-sm btn-primary" href="{{ resume_url }}">{% translate "Continue to Moyasar to pay" %}</a>{% endif %}
               {% if not subscription.synthetic %}<form method="post" action="{% url 'billing:refresh' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">{% translate "Refresh status" %}</button></form>{% endif %}
-              {% if not subscription.cancel_at_period_end %}<a class="btn btn-sm btn-outline-danger" href="{% url 'billing:cancel' %}">{% translate "Cancel subscription" %}</a>{% endif %}
+              {% if not subscription.cancel_at_period_end and not resume_url %}<a class="btn btn-sm btn-outline-danger" href="{% url 'billing:cancel' %}">{% translate "Cancel subscription" %}</a>{% endif %}
             </div>
           {% endif %}
         {% else %}
@@ -34,7 +35,7 @@
     </div>
   </div>
 
-  {% if subscription and is_owner %}<p class="small text-body-secondary">{% translate "Upgrades and downgrades start at your next renewal. You keep what you paid for until then and are never charged twice." %}</p>{% endif %}
+  {% if subscription and is_owner and not resume_url %}<p class="small text-body-secondary">{% translate "Upgrades and downgrades start at your next renewal. You keep what you paid for until then and are never charged twice." %}</p>{% endif %}
   <div class="alert alert-light border small" role="note">{% translate "Payments are handled on Moyasar's hosted page. HISN never sees or stores card details. Your plan changes only after HISN confirms the payment with Moyasar directly." %}</div>
 
   <div class="row g-3 mb-4">

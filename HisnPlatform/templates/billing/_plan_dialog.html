@@ -66,7 +66,7 @@
           <button class="btn btn-outline-secondary w-100" type="submit">{% translate "Keep my current plan" %}</button></form>
       </div>
 
-    {% elif subscription %}
+    {% elif subscription and not resume_url %}
       <div class="plan-pay">
         {% if plan.is_paid %}
           <p class="plan-when">{% include "partials/_icon.html" with name="hourglass" %}<span>{% blocktranslate with date=subscription.current_period_end|date:"j F Y" name=plan.name %}{{ name }} starts at your next renewal on {{ date }}. Nothing is charged now, and you keep your current plan until then.{% endblocktranslate %}</span></p>

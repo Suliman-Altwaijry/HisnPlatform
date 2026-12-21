@@ -1,3 +1,5 @@
+import logging
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -26,6 +28,8 @@ from . import payments, ratings, resolutions
 from .forms import DisputeForm, MessageForm, OutcomeForm, QuoteForm, RatingForm, ReplyForm, TicketForm
 from .models import Rating, Refund, Ticket, TicketMessage
 from .services import DISPUTE_KIND, MESSAGE_STATES, SUPPORT_KIND, TRANSITIONS, add_message, change_status, open_dispute, transition
+
+logger = logging.getLogger(__name__)
 
 
 @flag_required("marketplace")
@@ -178,7 +182,8 @@ def detail(request, pk):
                             return redirect(checkout_url)
                     elif not payments.reconcile(ticket, request.user):
                         messages.info(request, _("Moyasar has not confirmed payment yet."))
-                except moyasar.MoyasarError:
+                except moyasar.MoyasarError as error:
+                    logger.warning("ticket %s %s failed: %s", ticket.pk, action, error.code)
                     messages.error(request, _("Moyasar could not confirm this action. Check the payment status and try again."))
                 return redirect(detail_route, pk=pk)
             if not by_consultant and ticket.status == Ticket.Status.REQUESTED and action == "cancel":

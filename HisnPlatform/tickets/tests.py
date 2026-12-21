@@ -9,6 +9,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import AccountType
+from billing.moyasar import MoyasarError
 from consultants.models import ConsultantProfile
 from core.demo_extras import DEMO_CONSULTANT
 from core.testing import add_member, make_user, make_workspace, use_workspace
@@ -79,6 +80,19 @@ class TicketTests(TestCase):
             self.assertEqual(sent["currency"], "SAR")
             self.assertEqual(sent["metadata"], {"ticket_id": str(ticket.pk)})
         return data
+
+    def test_a_checkout_the_key_cannot_see_is_replaced(self):
+        ticket = self.open_ticket()
+        self.quote(ticket)
+        old = self.checkout(ticket)
+        new = {**old, "id": str(uuid4())}
+        new["url"] = f"https://checkout.moyasar.com/c/{new['id']}"
+        with patch("billing.moyasar.is_configured", return_value=True), patch(
+            "billing.moyasar.hosted_checkout", side_effect=[MoyasarError("not_found"), new],
+        ):
+            self.act(ticket, self.owner, "pay")
+        ticket.payment.refresh_from_db()
+        self.assertEqual(ticket.payment.checkout_url, new["url"])
 
     def confirm_payment(self, ticket, checkout, **overrides):
         payment_id = uuid4()
