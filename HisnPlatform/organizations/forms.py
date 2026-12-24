@@ -16,10 +16,11 @@ class OrganizationSettingsForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Organization
         fields = ("name", "ai_opt_in")
+        labels = {"ai_opt_in": _("Allow AI features (DeepSeek)")}
+        # What each feature sends is listed in organizations/settings.html and core/legal.py.
         help_texts = {
             "ai_opt_in": _(
-                "When on, owners and analysts may ask DeepSeek for a short explanation. "
-                "Only the generic control name, severity and reason are sent, never domain names or customer data."
+                "When on, HISN uses DeepSeek to write explanations and reports, and to help judge emails it is unsure about."
             ),
         }
 

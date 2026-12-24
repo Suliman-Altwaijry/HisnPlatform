@@ -1655,15 +1655,6 @@ msgstr "أُنشئ تنبيه تجريبي وأُضيف إلى قنواتك ال
 msgid "Organizations"
 msgstr "المنشآت"
 
-#: organizations/forms.py:21
-msgid ""
-"When on, owners and analysts may ask DeepSeek for a short explanation. Only "
-"the generic control name, severity and reason are sent, never domain names "
-"or customer data."
-msgstr ""
-"عند التفعيل يمكن للمالكين والمحللين طلب شرح مختصر من DeepSeek. يُرسل فقط اسم"
-" الضابط العام وخطورته وسببه، دون أسماء نطاقات أو بيانات عملاء."
-
 #: organizations/forms.py:39
 msgid "This person is already a member."
 msgstr "هذا الشخص عضو بالفعل."
@@ -2740,48 +2731,10 @@ msgstr "أسعار شهرية بالريال السعودي. تظهر الحدو
 msgid "Privacy"
 msgstr "الخصوصية"
 
-#: templates/core/privacy.html:8
-msgid ""
-"Draft. This policy needs a qualified review before HISN accepts real "
-"customer data."
-msgstr ""
-"مسودة. تحتاج هذه السياسة إلى مراجعة مختص قبل أن يقبل حصن بيانات عملاء "
-"حقيقية."
-
-#: templates/core/privacy.html:9
-msgid ""
-"HISN reads public configuration of domains you have verified and, if you "
-"connect them, read-only settings from Microsoft 365 and Cloudflare. It never"
-" changes your systems."
-msgstr ""
-"يقرأ حصن الإعدادات العامة للنطاقات التي وثّقتها، وإذا ربطتها، الإعدادات "
-"للقراءة فقط من Microsoft 365 وCloudflare. لا يغيّر أنظمتك أبدًا."
-
-#: templates/core/privacy.html:10
-msgid ""
-"Messages you paste for review are processed in memory and discarded. Only "
-"redacted warning signs and the case history are kept."
-msgstr ""
-"الرسائل التي تلصقها للمراجعة تُعالج في الذاكرة ثم تُتلف. يُحفظ فقط علامات "
-"التحذير المنقّحة وسجل الحالة."
-
 #: templates/core/terms.html:4 templates/core/terms.html:7
 #: templates/partials/_footer.html:9
 msgid "Terms"
 msgstr "الشروط"
-
-#: templates/core/terms.html:8
-msgid ""
-"Draft. These terms need a qualified review before HISN accepts payments."
-msgstr "مسودة. تحتاج هذه الشروط إلى مراجعة مختص قبل أن يقبل حصن المدفوعات."
-
-#: templates/core/terms.html:9
-msgid ""
-"HISN monitors and advises. It does not block traffic or email, and a score "
-"is not proof of safety or certification."
-msgstr ""
-"حصن يراقب وينصح. لا يحجب حركة المرور ولا البريد، والدرجة ليست دليلًا على "
-"الأمان ولا شهادة."
 
 #: templates/domains/_observations.html:4
 msgid "Check results"
@@ -3730,16 +3683,6 @@ msgstr "لا دعوات معلّقة."
 #: templates/organizations/settings.html:7 templates/partials/_app_nav.html:41
 msgid "Workspace settings"
 msgstr "إعدادات المساحة"
-
-#: templates/organizations/settings.html:13
-msgid ""
-"AI explanations send only the generic control name, severity and reason. "
-"Domain names, emails, invoices and personal data are never sent. Spending is"
-" capped for the whole pilot."
-msgstr ""
-"شروحات الذكاء الاصطناعي ترسل فقط اسم الضابط العام وخطورته وسببه. لا تُرسل "
-"أسماء النطاقات أو الرسائل أو الفواتير أو البيانات الشخصية أبدًا. الإنفاق "
-"محدود بسقف للتجربة كلها."
 
 #: templates/organizations/settings.html:20
 msgid ""
@@ -10149,3 +10092,418 @@ msgstr "دورك"
 
 msgid "waiting %(since)s"
 msgstr "تنتظر منذ %(since)s"
+
+msgid "Terms of Service"
+msgstr "شروط الاستخدام"
+
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+msgid "On this page"
+msgstr "في هذه الصفحة"
+
+#, python-format
+msgid "By creating an account, you accept the <a href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\">Terms of Service</a> and confirm that you have read the <a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>."
+msgstr "بإنشاء حساب، فإنك تقبل <a href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\">شروط الاستخدام</a> وتقرّ بأنك قرأت <a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\">سياسة الخصوصية</a>."
+
+msgid "These terms are the agreement between you and HISN when you use our website, workspaces, browser extension and consultant marketplace. Please read them before you create an account or pay."
+msgstr "هذه الشروط هي الاتفاق بينك وبين حصن عند استخدامك موقعنا ومساحات العمل وإضافة المتصفح وسوق المستشارين. يُرجى قراءتها قبل إنشاء حساب أو الدفع."
+
+msgid "Accepting these terms"
+msgstr "قبول الشروط"
+
+msgid "By creating an account, joining a workspace or paying for a plan, you accept these terms. If you do not agree with them, please do not use HISN."
+msgstr "بإنشاء حساب أو الانضمام إلى مساحة عمل أو الاشتراك في باقة مدفوعة، فإنك تقبل هذه الشروط. إذا كنت لا توافق عليها، فيُرجى عدم استخدام حصن."
+
+msgid "You must be at least 18 years old. If you use HISN for a company, you confirm that you are allowed to accept these terms on its behalf."
+msgstr "يجب ألا يقل عمرك عن 18 عامًا. وإذا كنت تستخدم حصن لصالح منشأة، فإنك تؤكد أنك مخوّل بقبول هذه الشروط نيابةً عنها."
+
+msgid "HISN checks the public settings of your website and email, explains what it finds, tracks the fixes and connects you with independent security consultants. The features you get depend on your plan."
+msgstr "يفحص حصن الإعدادات العامة لموقعك وبريدك، ويشرح ما يجده، ويتابع الإصلاحات، ويصلك بمستشارين أمنيين مستقلين. وتختلف المزايا المتاحة لك بحسب باقتك."
+
+msgid "HISN supports your security work but does not replace it. No check finds every problem, and a score or a clean report is not a guarantee of safety, a certificate or proof of compliance."
+msgstr "يدعم حصن عملك الأمني ولا يغني عنه. لا يوجد فحص يكشف كل المشكلات، والدرجة أو التقرير الخالي من الملاحظات ليس ضمانًا للأمان ولا شهادة ولا إثباتًا للامتثال."
+
+msgid "Give correct details and keep them up to date."
+msgstr "قدّم بيانات صحيحة وحافظ على تحديثها."
+
+msgid "Keep your password and recovery codes private. We recommend turning on two-step sign-in."
+msgstr "حافظ على سرية كلمة المرور ورموز الاسترداد. وننصحك بتفعيل التحقق بخطوتين."
+
+msgid "Tell us at once if you think someone else has used your account."
+msgstr "أبلغنا فورًا إذا اعتقدت أن شخصًا آخر استخدم حسابك."
+
+msgid "The workspace owner chooses who joins, what they can do and which services are connected, and is responsible for how members use HISN."
+msgstr "يحدد مالك مساحة العمل من ينضم إليها وصلاحياته والخدمات المربوطة بها، وهو مسؤول عن استخدام الأعضاء لحصن."
+
+msgid "Acceptable use"
+msgstr "الاستخدام المقبول"
+
+msgid "You agree not to:"
+msgstr "توافق على ألا تقوم بما يلي:"
+
+msgid "scan or test a domain or system without its owner's permission;"
+msgstr "فحص نطاق أو نظام أو اختباره دون إذن مالكه؛"
+
+msgid "send phishing simulations to people outside your organization;"
+msgstr "إرسال محاكاة تصيّد إلى أشخاص من خارج منشأتك؛"
+
+msgid "break into, overload or misuse HISN, or get around the limits of your plan;"
+msgstr "اختراق حصن أو إرهاقه أو إساءة استخدامه، أو التحايل على حدود باقتك؛"
+
+msgid "post content that is unlawful, misleading or abusive;"
+msgstr "نشر محتوى مخالف للأنظمة أو مضلل أو مسيء؛"
+
+msgid "resell HISN or share an account without our written agreement."
+msgstr "إعادة بيع حصن أو مشاركة الحساب دون موافقتنا المكتوبة."
+
+msgid "We may limit or suspend an account that breaks these rules or puts others at risk. When we can, we tell you first."
+msgstr "يجوز لنا تقييد أو تعليق أي حساب يخالف هذه القواعد أو يعرّض الآخرين للخطر. ونخبرك مسبقًا متى أمكن ذلك."
+
+msgid "Security tests and phishing simulations"
+msgstr "الاختبارات الأمنية ومحاكاة التصيّد"
+
+msgid "Penetration tests run only on domains you have verified, within the scope and time window you sign. By signing, you confirm that you have the right to authorize the test. Testing can slow or disturb a system, so keep a current backup."
+msgstr "تُجرى اختبارات الاختراق على النطاقات التي وثّقتها فقط، وضمن الحدود والفترة الزمنية التي توقّع عليها. وبتوقيعك تؤكد أن لك الحق في التصريح بالاختبار. قد يؤدي الاختبار إلى إبطاء النظام أو التأثير فيه، لذا احتفظ بنسخة احتياطية حديثة."
+
+msgid "Before a phishing simulation, inform your employees as your company policy and the law require. You are responsible for who you include and how you use the results."
+msgstr "قبل إجراء محاكاة تصيّد، أبلغ موظفيك وفق ما تقتضيه سياسة منشأتك والأنظمة. وأنت مسؤول عمّن تشمله المحاكاة وعن طريقة استخدام نتائجها."
+
+msgid "When you connect Microsoft 365, Google Workspace, Cloudflare or another service, you allow HISN to use the access you approve. You can disconnect it at any time. That service's own terms also apply."
+msgstr "عند ربط Microsoft 365 أو Google Workspace أو Cloudflare أو أي خدمة أخرى، فإنك تسمح لحصن باستخدام الصلاحيات التي توافق عليها. ويمكنك إلغاء الربط في أي وقت. وتسري كذلك شروط تلك الخدمة."
+
+msgid "Configuration checks only read. Email protection can also flag, quarantine or block messages, but only after the workspace owner chooses that mode and an administrator approves the access."
+msgstr "فحوصات الإعدادات للقراءة فقط. أما حماية البريد فيمكنها أيضًا وسم الرسائل أو عزلها أو حظرها، لكن فقط بعد أن يختار مالك مساحة العمل هذا الوضع ويوافق مسؤول النظام على الصلاحية."
+
+msgid "Automatic detection can miss a harmful message or stop a safe one. Review what it finds and keep your other protections on."
+msgstr "قد يفوّت الكشف الآلي رسالة ضارة أو يوقف رسالة سليمة. راجع نتائجه وأبقِ وسائل الحماية الأخرى لديك مفعّلة."
+
+msgid "Plans, payment and cancellation"
+msgstr "الباقات والدفع والإلغاء"
+
+msgid "Prices are in Saudi riyals and are shown before you pay. Moyasar takes the payment on its own page; HISN does not collect your card details."
+msgstr "الأسعار بالريال السعودي وتظهر لك قبل الدفع. تتولى ميسر عملية الدفع في صفحتها الخاصة، ولا يجمع حصن بيانات بطاقتك."
+
+msgid "Paid plans renew every month until you cancel."
+msgstr "تتجدد الباقات المدفوعة كل شهر حتى تلغيها."
+
+msgid "You can cancel at any time in Billing. You keep the plan until the end of the paid month, then the workspace moves to Free. We do not refund part of a month unless the law requires it."
+msgstr "يمكنك الإلغاء في أي وقت من صفحة الفوترة. تبقى باقتك سارية حتى نهاية الشهر المدفوع، ثم تنتقل مساحة العمل إلى الباقة المجانية. ولا نرد قيمة جزء من الشهر إلا إذا أوجب النظام ذلك."
+
+msgid "If a renewal payment fails, paid features may stop until it is paid."
+msgstr "إذا تعذّر سداد التجديد، فقد تتوقف المزايا المدفوعة حتى يتم السداد."
+
+msgid "We tell you before a new price applies to your subscription."
+msgstr "نخبرك قبل تطبيق أي سعر جديد على اشتراكك."
+
+msgid "Consultants"
+msgstr "المستشارون"
+
+msgid "Consultants on HISN are independent professionals, not HISN employees. We review their profiles before companies can see them, but each consultant is responsible for their own advice and work."
+msgstr "المستشارون في حصن مهنيون مستقلون وليسوا موظفين لدى حصن. نراجع ملفاتهم قبل أن تظهر للمنشآت، لكن كل مستشار مسؤول عن مشورته وعمله."
+
+msgid "You pay the consultant's fixed quote through HISN. HISN keeps a commission and pays the rest to the consultant after the work is closed."
+msgstr "تدفع السعر الثابت الذي يحدده المستشار عبر حصن. ويحتفظ حصن بعمولة ويحوّل الباقي إلى المستشار بعد إغلاق العمل."
+
+msgid "If something goes wrong, open a dispute in the ticket before you confirm the work. HISN reviews it and may release the payment, refund part of it or refund all of it."
+msgstr "إذا حدثت مشكلة، فافتح نزاعًا في التذكرة قبل تأكيد إنجاز العمل. يراجع حصن النزاع، وله أن يحوّل المبلغ إلى المستشار أو يرد جزءًا منه أو يرده كاملًا."
+
+msgid "Keep payment for the work on HISN. We may remove content or accounts that try to move it elsewhere."
+msgstr "أبقِ الدفع مقابل العمل داخل حصن. ويجوز لنا إزالة المحتوى أو الحسابات التي تحاول نقله إلى خارجه."
+
+msgid "Reviews must be honest and based on real work. We may hide or remove reviews and replies that break these terms."
+msgstr "يجب أن تكون التقييمات صادقة ومبنية على عمل فعلي. ويجوز لنا إخفاء أو إزالة التقييمات والردود المخالفة لهذه الشروط."
+
+msgid "Your data and our property"
+msgstr "بياناتك وملكيتنا"
+
+msgid "Your data stays yours. You allow HISN to use it to run, protect and support the service, as the Privacy Policy explains."
+msgstr "تبقى بياناتك ملكًا لك. وتسمح لحصن باستخدامها لتشغيل الخدمة وحمايتها ودعمها، كما توضح سياسة الخصوصية."
+
+msgid "HISN's name, design, software and guides belong to HISN or its licensors. You may use the reports made for your workspace in your business and share them with your advisers."
+msgstr "اسم حصن وتصميمه وبرمجياته وأدلته ملك لحصن أو للجهات المرخِّصة له. ويمكنك استخدام التقارير المعدّة لمساحة عملك في أعمالك ومشاركتها مع مستشاريك."
+
+msgid "We work to keep HISN available and correct, but we provide it as it is. It may stop for maintenance, faults or reasons outside our control. If we remove an important part of a paid plan, we tell you in advance."
+msgstr "نعمل على إبقاء حصن متاحًا ودقيقًا، لكننا نقدمه كما هو. وقد يتوقف بسبب الصيانة أو الأعطال أو لأسباب خارجة عن إرادتنا. وإذا أزلنا جزءًا مهمًا من باقة مدفوعة، فسنخبرك مسبقًا."
+
+msgid "Liability"
+msgstr "المسؤولية"
+
+msgid "As far as the law allows, HISN is not liable for indirect losses such as lost profit, lost data or lost business, or for attacks and outages caused by others. Our total liability for a claim is limited to the amount you paid HISN in the 12 months before it."
+msgstr "في الحدود التي يسمح بها النظام، لا يتحمل حصن المسؤولية عن الخسائر غير المباشرة مثل فقدان الأرباح أو البيانات أو الأعمال، ولا عن الهجمات والانقطاعات التي يتسبب بها الآخرون. وتقتصر مسؤوليتنا الإجمالية عن أي مطالبة على المبلغ الذي دفعته لحصن خلال الاثني عشر شهرًا السابقة لها."
+
+msgid "Nothing in these terms limits a right or a liability that the law does not allow us to limit."
+msgstr "لا يوجد في هذه الشروط ما يقيّد حقًا أو مسؤولية لا يسمح النظام بتقييدها."
+
+msgid "Ending your use"
+msgstr "إنهاء الاستخدام"
+
+msgid "You can stop using HISN at any time. After cancelling any paid plan, the workspace owner can delete the workspace in its settings or ask us to do it."
+msgstr "يمكنك التوقف عن استخدام حصن في أي وقت. وبعد إلغاء أي باقة مدفوعة، يمكن لمالك مساحة العمل حذفها من إعداداتها أو أن يطلب منا حذفها."
+
+msgid "We may close an account that seriously or repeatedly breaks these terms. The parts about payment, ownership and liability continue after an account closes."
+msgstr "يجوز لنا إغلاق أي حساب يخالف هذه الشروط مخالفة جسيمة أو متكررة. وتظل البنود المتعلقة بالدفع والملكية والمسؤولية سارية بعد إغلاق الحساب."
+
+msgid "Law and disputes"
+msgstr "النظام الحاكم والنزاعات"
+
+msgid "The laws of the Kingdom of Saudi Arabia apply to these terms. Please contact us first so we can try to solve the problem together. If we cannot, the competent courts in Saudi Arabia decide."
+msgstr "تخضع هذه الشروط لأنظمة المملكة العربية السعودية. يُرجى التواصل معنا أولًا لنحاول حل المشكلة معًا. وإذا تعذّر ذلك، فتفصل فيها المحاكم المختصة في المملكة."
+
+msgid "If the Arabic and English versions differ, the Arabic version applies."
+msgstr "إذا اختلفت النسختان العربية والإنجليزية، فتُعتمد النسخة العربية."
+
+msgid "Changes and contact"
+msgstr "التعديلات والتواصل"
+
+msgid "We may update these terms. The date and version at the top show which text is current, and we tell you about important changes before they apply."
+msgstr "قد نحدّث هذه الشروط. يوضح التاريخ والإصدار في أعلى الصفحة النص الساري، ونخبرك بالتغييرات المهمة قبل تطبيقها."
+
+msgid "This policy explains what personal data HISN collects, why we use it, who we share it with and the choices you have. The Saudi Personal Data Protection Law (PDPL) applies to this data."
+msgstr "توضح هذه السياسة البيانات الشخصية التي يجمعها حصن، وسبب استخدامها، والجهات التي نشاركها معها، والخيارات المتاحة لك. ويسري على هذه البيانات نظام حماية البيانات الشخصية السعودي."
+
+msgid "Who is responsible for your data"
+msgstr "المسؤول عن بياناتك"
+
+msgid "HISN is responsible for the data of its website, accounts, billing and consultant marketplace."
+msgstr "حصن مسؤول عن بيانات موقعه والحسابات والفوترة وسوق المستشارين."
+
+msgid "When a company uses HISN to protect its domains, mailboxes and employees, the company decides what is processed and HISN processes it on the company's behalf. If your employer uses HISN, please contact your employer first."
+msgstr "عندما تستخدم منشأة حصن لحماية نطاقاتها وصناديق بريدها وموظفيها، فهي التي تحدد البيانات المعالَجة، ويعالجها حصن نيابةً عنها. إذا كانت جهة عملك تستخدم حصن، فيُرجى التواصل معها أولًا."
+
+msgid "What we collect"
+msgstr "البيانات التي نجمعها"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "name, email, alert and sign-in security settings, and your password, which is stored only in a hashed form that we cannot read."
+msgstr "الاسم والبريد الإلكتروني وإعدادات التنبيهات وأمان الدخول، وكلمة المرور التي تُحفظ بصيغة مشفّرة باتجاه واحد لا يمكننا قراءتها."
+
+msgid "company name, members and their roles, domains, check results, reports and an activity log."
+msgstr "اسم المنشأة والأعضاء وأدوارهم والنطاقات ونتائج الفحص والتقارير وسجل النشاط."
+
+msgid "the access you approve and the settings we read with it."
+msgstr "الصلاحيات التي توافق عليها والإعدادات التي نقرؤها بها."
+
+msgid "the mailbox, sender, subject, time and result of each checked message. We read the message itself to check it, but we do not store its body."
+msgstr "صندوق البريد والمرسل والموضوع والوقت والنتيجة لكل رسالة مفحوصة. نقرأ الرسالة نفسها لفحصها، لكننا لا نحفظ نصها."
+
+msgid "Messages you submit for review"
+msgstr "الرسائل التي ترسلها للمراجعة"
+
+msgid "we analyze the text in memory and discard it. We keep only the warning signs and the case history."
+msgstr "نحلل النص في الذاكرة ثم نتخلص منه. ولا نحتفظ إلا بعلامات التحذير وسجل الحالة."
+
+msgid "Phishing simulations"
+msgstr "محاكاة التصيّد"
+
+msgid "the names, work emails and departments your company adds, and whether each person opened, clicked or reported the test."
+msgstr "الأسماء وعناوين بريد العمل والأقسام التي تضيفها منشأتك، وما إذا كان كل شخص قد فتح رسالة الاختبار أو نقر عليها أو أبلغ عنها."
+
+msgid "the email addresses on your domain that appear in known data breaches, and the types of data exposed."
+msgstr "عناوين البريد على نطاقك التي ظهرت في تسريبات بيانات معروفة، وأنواع البيانات المكشوفة."
+
+msgid "a device name, a daily count of checks and the site's address, such as example.com. We check the address and do not keep a list of visited sites. The extension never sends the page or what people type."
+msgstr "اسم الجهاز وعدد الفحوصات اليومي وعنوان الموقع، مثل example.com. نفحص العنوان ولا نحتفظ بقائمة المواقع التي تمت زيارتها. ولا ترسل الإضافة محتوى الصفحة ولا ما يكتبه المستخدم أبدًا."
+
+msgid "profile, photo, qualifications, ratings and the bank details needed to pay you."
+msgstr "الملف التعريفي والصورة والمؤهلات والتقييمات والبيانات البنكية اللازمة لتحويل مستحقاتك."
+
+msgid "Consultations and contact"
+msgstr "الاستشارات والتواصل"
+
+msgid "the messages, quotes, disputes and requests you send us or a consultant."
+msgstr "الرسائل وعروض الأسعار والنزاعات والطلبات التي ترسلها إلينا أو إلى أحد المستشارين."
+
+msgid "plan, amount, status and payment reference. Moyasar collects the card details, not HISN."
+msgstr "الباقة والمبلغ والحالة ومرجع الدفع. وتجمع ميسر بيانات البطاقة، لا حصن."
+
+msgid "Security records"
+msgstr "السجلات الأمنية"
+
+msgid "IP address, browser type and sign-in attempts, and the name, time and IP address of the person who signs a penetration test."
+msgstr "عنوان IP ونوع المتصفح ومحاولات الدخول، إضافةً إلى اسم من يوقّع على اختبار الاختراق ووقت توقيعه وعنوان IP الخاص به."
+
+msgid "How we use it"
+msgstr "كيف نستخدمها"
+
+msgid "to run the service, including checks, alerts, reports and consultations;"
+msgstr "لتشغيل الخدمة، بما فيها الفحوصات والتنبيهات والتقارير والاستشارات؛"
+
+msgid "to process payments and pay consultants;"
+msgstr "لمعالجة المدفوعات وتحويل مستحقات المستشارين؛"
+
+msgid "to protect accounts and prevent abuse;"
+msgstr "لحماية الحسابات ومنع إساءة الاستخدام؛"
+
+msgid "to send service messages. You can turn off alert and summary emails in your alert settings;"
+msgstr "لإرسال رسائل الخدمة. ويمكنك إيقاف رسائل التنبيهات والملخصات من إعدادات التنبيهات؛"
+
+msgid "to answer you, fix problems and improve HISN;"
+msgstr "للرد عليك وإصلاح المشكلات وتحسين حصن؛"
+
+msgid "to meet our legal duties."
+msgstr "للوفاء بالتزاماتنا النظامية."
+
+msgid "We rely on our agreement with you, your consent, our legal duties and our legitimate interest in keeping HISN secure. We do not sell personal data or use it for advertising."
+msgstr "نستند في ذلك إلى اتفاقنا معك، وموافقتك، والتزاماتنا النظامية، ومصلحتنا المشروعة في الحفاظ على أمان حصن. ولا نبيع البيانات الشخصية ولا نستخدمها في الإعلانات."
+
+msgid "Artificial intelligence"
+msgstr "الذكاء الاصطناعي"
+
+msgid "Some features use an outside AI provider, DeepSeek. In a company workspace, AI stays off until the owner turns it on in the workspace settings. We then send only:"
+msgstr "تستخدم بعض المزايا مزوّد ذكاء اصطناعي خارجيًا هو DeepSeek. وفي مساحة عمل المنشأة، يبقى الذكاء الاصطناعي متوقفًا حتى يفعّله المالك من إعدادات مساحة العمل. وعندها نرسل ما يلي فقط:"
+
+msgid "Reports and explanations"
+msgstr "التقارير والشروحات"
+
+msgid "warning-sign codes, the sender's domain and the number of links and attachments, never the subject or the body."
+msgstr "رموز علامات التحذير ونطاق المرسل وعدد الروابط والمرفقات، ولا نرسل الموضوع أو نص الرسالة أبدًا."
+
+msgid "In the marketplace, AI screens the text of every review and reply before it appears. If yours is hidden, you can ask a person to look at the decision again. AI can be wrong, so check important results."
+msgstr "في سوق المستشارين، يفحص الذكاء الاصطناعي نص كل تقييم ورد قبل ظهوره. وإذا أُخفي ما كتبته، فيمكنك أن تطلب من شخص مراجعة القرار. قد يخطئ الذكاء الاصطناعي، لذا تحقق من النتائج المهمة."
+
+msgid "Who we share it with"
+msgstr "الجهات التي نشاركها معها"
+
+msgid "We share only what each of these needs to do its part:"
+msgstr "لا نشارك مع أي من هذه الجهات إلا ما تحتاجه لأداء دورها:"
+
+msgid "Hosting and email"
+msgstr "الاستضافة والبريد"
+
+msgid "Cloudflare and the providers that store our database and deliver our email."
+msgstr "Cloudflare والجهات التي تخزّن قاعدة بياناتنا وتوصل بريدنا."
+
+msgid "Moyasar, for customer payments and payments to consultants."
+msgstr "ميسر، لمدفوعات العملاء وتحويل مستحقات المستشارين."
+
+msgid "DeepSeek, as described above."
+msgstr "DeepSeek، كما هو موضح أعلاه."
+
+msgid "Page files"
+msgstr "ملفات الصفحات"
+
+msgid "jsDelivr, which delivers some style and script files and sees your IP address."
+msgstr "jsDelivr، التي توصل بعض ملفات التنسيق والبرمجة ويظهر لها عنوان IP الخاص بك."
+
+msgid "Services you connect"
+msgstr "الخدمات التي تربطها"
+
+msgid "Microsoft, Google, Cloudflare or Telegram, only when your company connects them."
+msgstr "Microsoft أو Google أو Cloudflare أو Telegram، فقط عندما تربطها منشأتك."
+
+msgid "your verified domain name, sent to a breach-notification service when this feature is on."
+msgstr "اسم نطاقك الموثّق، ويُرسل إلى خدمة للإبلاغ عن التسريبات عند تفعيل هذه الميزة."
+
+msgid "the details and messages in a ticket you open with them."
+msgstr "التفاصيل والرسائل في التذكرة التي تفتحها معهم."
+
+msgid "Authorities"
+msgstr "الجهات الرسمية"
+
+msgid "when the law requires it."
+msgstr "عندما يوجب النظام ذلك."
+
+msgid "Some of these providers process data outside Saudi Arabia."
+msgstr "تعالج بعض هذه الجهات البيانات خارج المملكة العربية السعودية."
+
+msgid "How long we keep it"
+msgstr "مدة الاحتفاظ بها"
+
+msgid "We keep personal data while your account or workspace is open, and after that only as long as we need it for the reasons above or the law requires it."
+msgstr "نحتفظ بالبيانات الشخصية ما دام حسابك أو مساحة عملك قائمة، وبعد ذلك للمدة التي نحتاجها للأسباب المذكورة أعلاه أو التي يوجبها النظام فقط."
+
+msgid "Disconnecting a service deletes the access keys we hold for it."
+msgstr "إلغاء ربط خدمة يحذف مفاتيح الوصول التي نحتفظ بها لها."
+
+msgid "Deleting a workspace permanently deletes its domains, findings, reports, reviews and connections."
+msgstr "حذف مساحة العمل يحذف نهائيًا نطاقاتها ونتائجها وتقاريرها ومراجعاتها وخدماتها المربوطة."
+
+msgid "We keep payment and payout records for as long as accounting and tax rules require."
+msgstr "نحتفظ بسجلات المدفوعات والتحويلات للمدة التي تقتضيها الأنظمة المحاسبية والضريبية."
+
+msgid "Ratings you gave a consultant stay on the consultant's profile."
+msgstr "تبقى تقييماتك للمستشار في ملفه."
+
+msgid "Deleted data can stay in backups until those backups are replaced."
+msgstr "قد تبقى البيانات المحذوفة في النسخ الاحتياطية إلى أن تُستبدل تلك النسخ."
+
+msgid "How we protect it"
+msgstr "كيف نحميها"
+
+msgid "Connections to HISN are encrypted. Access keys and bank account numbers are also encrypted in our database, access depends on each person's role, and HISN staff must use two-step sign-in."
+msgstr "الاتصال بحصن مشفّر. وتُشفَّر كذلك مفاتيح الوصول وأرقام الحسابات البنكية في قاعدة بياناتنا، وتعتمد الصلاحيات على دور كل شخص، ويُلزَم موظفو حصن بالتحقق بخطوتين."
+
+msgid "No system is perfectly secure. If a breach puts your data at risk, we inform you and the authorities as the law requires."
+msgstr "لا يوجد نظام آمن تمامًا. وإذا عرّض أي تسريب بياناتك للخطر، فسنبلغك ونبلغ الجهات الرسمية وفق ما يوجبه النظام."
+
+msgid "Your rights"
+msgstr "حقوقك"
+
+msgid "You can ask us to:"
+msgstr "يمكنك أن تطلب منا:"
+
+msgid "tell you what data we hold about you and why;"
+msgstr "إخبارك بالبيانات التي نحتفظ بها عنك وسبب ذلك؛"
+
+msgid "give you a copy of it;"
+msgstr "تزويدك بنسخة منها؛"
+
+msgid "correct or complete it;"
+msgstr "تصحيحها أو إكمالها؛"
+
+msgid "delete it when we no longer need it;"
+msgstr "حذفها عندما لا نعود بحاجة إليها؛"
+
+msgid "stop using it when our use depends on your consent."
+msgstr "التوقف عن استخدامها عندما يكون استخدامنا لها قائمًا على موافقتك."
+
+msgid "We may need to confirm who you are first. You can also complain to the Saudi Data and AI Authority (SDAIA)."
+msgstr "قد نحتاج إلى التحقق من هويتك أولًا. ويمكنك أيضًا تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)."
+
+msgid "Cookies"
+msgstr "ملفات تعريف الارتباط"
+
+msgid "HISN uses only necessary cookies: one keeps you signed in, one protects forms and one remembers your language. Your browser also remembers your theme and motion choices. We use no advertising or tracking cookies."
+msgstr "يستخدم حصن ملفات تعريف الارتباط الضرورية فقط: ملف يبقيك مسجّل الدخول، وملف يحمي النماذج، وملف يتذكر لغتك. ويتذكر متصفحك أيضًا اختيارك للمظهر والحركة. ولا نستخدم ملفات للإعلانات أو التتبع."
+
+msgid "Children"
+msgstr "الأطفال"
+
+msgid "HISN is made for businesses and is not meant for anyone under 18."
+msgstr "حصن مخصص للمنشآت، وليس موجّهًا لمن هم دون 18 عامًا."
+
+msgid "We may update this policy. The date at the top shows when it last changed, and we tell you about important changes before they apply."
+msgstr "قد نحدّث هذه السياسة. يوضح التاريخ في أعلى الصفحة آخر تعديل لها، ونخبرك بالتغييرات المهمة قبل تطبيقها."
+
+msgid "Company workspace"
+msgstr "مساحة عمل المنشأة"
+
+msgid "Allow AI features (DeepSeek)"
+msgstr "السماح بمزايا الذكاء الاصطناعي (DeepSeek)"
+
+msgid "When on, HISN uses DeepSeek to write explanations and reports, and to help judge emails it is unsure about."
+msgstr "عند التفعيل، يستخدم حصن DeepSeek لكتابة الشروحات والتقارير، وللمساعدة في تقييم الرسائل التي لم يتمكن من الجزم بشأنها."
+
+msgid "When AI is on, HISN sends DeepSeek only:"
+msgstr "عند تفعيل الذكاء الاصطناعي، يرسل حصن إلى DeepSeek ما يلي فقط:"
+
+msgid "For explanations and pentest reports: general check names, severity and results, without domain names."
+msgstr "للشروحات وتقارير اختبار الاختراق: أسماء الفحوصات العامة وخطورتها ونتائجها، دون أسماء النطاقات."
+
+msgid "For scan reports: the results and their technical details. These include public DNS records, which can contain domain names and a contact email address."
+msgstr "لتقارير الفحص: النتائج وتفاصيلها التقنية، ومنها سجلات DNS العامة التي قد تحتوي على أسماء نطاقات وعنوان بريد للتواصل."
+
+msgid "For email protection: warning-sign codes, the sender's domain and the number of links and attachments."
+msgstr "لحماية البريد: رموز علامات التحذير ونطاق المرسل وعدد الروابط والمرفقات."
+
+msgid "Email subjects, email text and invoices are never sent. Spending is capped for the whole pilot."
+msgstr "لا تُرسل مواضيع الرسائل ولا نصوصها ولا الفواتير أبدًا. الإنفاق محدود بسقف للتجربة كلها."
+
+msgid "the check results and the technical facts behind them, such as public DNS records, which can contain domain names and a contact email address."
+msgstr "نتائج الفحص والحقائق التقنية التي بُنيت عليها، مثل سجلات DNS العامة التي قد تحتوي على أسماء نطاقات وعنوان بريد للتواصل."

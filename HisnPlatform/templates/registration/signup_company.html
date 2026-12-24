@@ -18,6 +18,7 @@
   <form method="post" novalidate>
     {% csrf_token %}
     {% include "partials/_form.html" %}
+    {% include "registration/_legal_note.html" %}
     <button type="submit" class="btn btn-primary w-100">{% translate "Create account" %}</button>
   </form>
   <p class="small mt-3 mb-0">

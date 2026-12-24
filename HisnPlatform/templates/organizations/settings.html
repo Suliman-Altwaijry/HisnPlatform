@@ -10,7 +10,15 @@
       <form method="post" novalidate class="card"><div class="card-body">
         {% csrf_token %}
         {% include "partials/_form.html" %}
-        <p class="small text-body-secondary">{% translate "AI explanations send only the generic control name, severity and reason. Domain names, emails, invoices and personal data are never sent. Spending is capped for the whole pilot." %}</p>
+        <div class="small text-body-secondary mb-3">
+          <p class="mb-1">{% translate "When AI is on, HISN sends DeepSeek only:" %}</p>
+          <ul class="mb-1">
+            <li>{% translate "For explanations and pentest reports: general check names, severity and results, without domain names." %}</li>
+            <li>{% translate "For scan reports: the results and their technical details. These include public DNS records, which can contain domain names and a contact email address." %}</li>
+            <li>{% translate "For email protection: warning-sign codes, the sender's domain and the number of links and attachments." %}</li>
+          </ul>
+          <p class="mb-0">{% translate "Email subjects, email text and invoices are never sent. Spending is capped for the whole pilot." %} <a href="{% url 'core:privacy' %}#ai">{% translate "Privacy Policy" %}</a></p>
+        </div>
         <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
       </div></form>
     </div>

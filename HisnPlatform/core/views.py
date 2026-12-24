@@ -17,7 +17,7 @@ from accounts import onboarding
 from accounts.ratelimit import hit
 from billing import entitlements
 from billing.plans import PLANS, yearly_prices_exist
-from core import charts, setup_checklist
+from core import charts, legal, setup_checklist
 from core.forms import ContactForm
 from core.flags import flag_enabled
 from domains.models import CheckRun
@@ -104,11 +104,12 @@ def _notify_team(message):
 
 
 def privacy(request):
-    return render(request, "core/privacy.html")
+    return render(request, "core/legal.html", {"document": legal.PRIVACY})
 
 
 def terms(request):
-    return render(request, "core/terms.html")
+    # The same version is stored with every checkout, so it must be the one shown here.
+    return render(request, "core/legal.html", {"document": legal.TERMS, "version": settings.MOYASAR_TERMS_VERSION})
 
 
 def demo(request):

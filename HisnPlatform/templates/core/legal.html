@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ document.title }}{% endblock %}
+
+{% block content %}
+  <article class="legal-page">
+    <header>
+      <h1 class="hero-title page-title">{{ document.title }}</h1>
+      <p class="hero-sub">{{ document.intro }}</p>
+      <p class="legal-meta">
+        <span>{% translate "Last updated" %} <time datetime="{{ document.updated|date:'Y-m-d' }}">{{ document.updated|date:"j F Y" }}</time></span>
+        {% if version %}<span>{% translate "Terms version" %} <bdi dir="ltr">{{ version }}</bdi></span>{% endif %}
+      </p>
+    </header>
+
+    <nav class="legal-toc" aria-labelledby="legalToc">
+      <h2 id="legalToc">{% translate "On this page" %}</h2>
+      <ol>
+        {% for section in document.sections %}<li><a href="#{{ section.slug }}">{{ section.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="legal-body card"><div class="card-body">
+      {% for section in document.sections %}
+        <section id="{{ section.slug }}" aria-labelledby="{{ section.slug }}-title">
+          <h2 id="{{ section.slug }}-title">{{ forloop.counter }}. {{ section.title }}</h2>
+          {% for paragraph in section.text %}<p>{{ paragraph }}</p>
+          {% endfor %}
+          {% if section.items %}
+            <ul>
+              {% for label, text in section.items %}<li>{% if label %}<strong>{{ label }}:</strong> {% endif %}{{ text }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% for paragraph in section.closing %}<p>{{ paragraph }}</p>
+          {% endfor %}
+          {% if section.show_contact %}<p><a href="{% url 'core:contact' %}">{% translate "Contact us" %}</a></p>{% endif %}
+        </section>
+      {% endfor %}
+    </div></div>
+  </article>
+{% endblock %}
