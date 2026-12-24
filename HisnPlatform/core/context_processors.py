@@ -5,6 +5,7 @@ from django.urls import reverse
 def site(request):
     return {
         "HISN_ENV": settings.HISN_ENV,
+        "SITE_URL": settings.SITE_URL,
         "PUBLIC_ASSETS_URL": settings.PUBLIC_ASSETS_URL,
         "DEMO_MODE_ENABLED": settings.DEMO_MODE_ENABLED,
         "DEMO_URL": settings.HOSTED_DEMO_URL or reverse("core:demo"),

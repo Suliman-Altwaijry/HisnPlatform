@@ -5337,6 +5337,25 @@ msgstr "دليل المستشارين"
 msgid "Consultant profile"
 msgstr "ملف المستشار"
 
+msgid "Back to consultant directory"
+msgstr "العودة إلى دليل المستشارين"
+
+msgid "Expert profile"
+msgstr "ملف الخبير"
+
+msgid "Recent reviews"
+msgstr "أحدث التقييمات"
+
+#, python-format
+msgid "%(n)s review"
+msgid_plural "%(n)s reviews"
+msgstr[0] "لا تقييمات"
+msgstr[1] "تقييم واحد"
+msgstr[2] "تقييمان"
+msgstr[3] "%(n)s تقييمات"
+msgstr[4] "%(n)s تقييمًا"
+msgstr[5] "%(n)s تقييم"
+
 msgid "Consultation tickets"
 msgstr "تذاكر الاستشارة"
 

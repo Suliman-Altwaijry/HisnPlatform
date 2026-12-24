@@ -1,3 +1,4 @@
+from django.contrib.staticfiles import finders
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
@@ -20,6 +21,26 @@ class RobotsAndSecurityTxtTests(TestCase):
         body = self.client.get("/.well-known/security.txt").content.decode()
         self.assertIn("Contact: mailto:security@example.com", body)
         self.assertRegex(body, r"Expires: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
+
+
+class LinkPreviewTests(TestCase):
+    """Chat apps and social sites build the link card from these tags."""
+
+    @override_settings(SITE_URL="https://hisn.example")
+    def test_public_pages_name_the_banner_with_a_full_address(self):
+        for name in ("core:home", "core:pricing"):
+            with self.subTest(page=name):
+                response = self.client.get(reverse(name))
+                self.assertContains(response, 'property="og:title" content="HisnPlatform · منصة حصن"')
+                self.assertContains(
+                    response, 'property="og:image" content="https://hisn.example/static/img/social-preview.png"')
+                self.assertContains(response, 'name="twitter:card" content="summary_large_image"')
+
+    def test_banner_file_matches_the_declared_size(self):
+        with open(finders.find("img/social-preview.png"), "rb") as banner:
+            header = banner.read(24)
+        self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual((int.from_bytes(header[16:20]), int.from_bytes(header[20:24])), (1280, 640))
 
 
 @override_settings(DEBUG=False, LANGUAGE_CODE="en")

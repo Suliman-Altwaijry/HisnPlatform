@@ -7,6 +7,17 @@
   <meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)">
   <title>{% block title %}{% translate "Security follow-up for small businesses" %}{% endblock %} · {% translate "HISN" %}</title>
+  {# Link preview card in chat apps and social sites. They need the full image address, and only read public pages. #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HisnPlatform">
+  <meta property="og:title" content="HisnPlatform · منصة حصن">
+  <meta property="og:description" content="{% translate "HISN checks your website and email, shows what to fix in plain words, and finds you an expert." %}">
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'img/social-preview.png' %}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="HisnPlatform · منصة حصن">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{% static 'img/hisn-mark.svg' %}" type="image/svg+xml">
   <link rel="preload" href="{% static 'fonts/plex-arabic-arabic-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   <meta name="view-transition" content="same-origin">

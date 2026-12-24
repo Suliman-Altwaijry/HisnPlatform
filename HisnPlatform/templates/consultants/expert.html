@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ profile.display_name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'consultants:directory' %}">{% translate "Back to consultant directory" %}</a></p>
+  <article class="glass pane mb-4">
+    <div class="person-line mb-3">
+      {% include "consultants/_avatar.html" with consultant=profile size="lg" %}
+      <div>
+        <h1 class="h3 mb-1">{{ profile.display_name }}</h1>
+        <span class="badge text-bg-success">{% translate "Verified" %}</span>
+        <p class="mb-0">{{ profile.specialties }}</p>
+      </div>
+    </div>
+    {% if rating.count %}
+      <p>{% include "partials/_stars.html" with value=rating.average %} {{ rating.average|floatformat:1 }}/5 · {% blocktranslate count n=rating.count %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</p>
+    {% endif %}
+    <h2 class="h5">{% translate "Expert profile" %}</h2>
+    {% include "consultants/_profile_details.html" %}
+  </article>
+  {% if reviews %}
+    <section class="glass pane">
+      <h2 class="h5">{% translate "Recent reviews" %}</h2>
+      {% for ticket in reviews %}
+        <div class="border-top py-2">
+          {% include "partials/_stars.html" with value=ticket.rating.stars %}
+          <p>{{ ticket.rating.comment|linebreaksbr }}</p>
+          {% if ticket.rating.public_reply %}<p class="ms-3"><strong>{% translate "Consultant reply" %}</strong> {{ ticket.rating.public_reply.body|linebreaksbr }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endblock %}

@@ -136,8 +136,11 @@ def _directory(request, workspace=False):
     })
 
 
-def _recent_rated_tickets():
-    return Ticket.objects.filter(rating__visibility=Rating.Visibility.PUBLIC).select_related("rating").prefetch_related(
+def _recent_rated_tickets(profile=None):
+    tickets = Ticket.objects.filter(rating__visibility=Rating.Visibility.PUBLIC)
+    if profile is not None:
+        tickets = tickets.filter(consultant=profile)
+    return tickets.select_related("rating").prefetch_related(
         Prefetch("rating__reply", queryset=RatingReply.objects.filter(visibility=Rating.Visibility.PUBLIC),
                  to_attr="public_reply"),
     ).order_by("-rating__created_at", "-pk")[:5]
@@ -147,6 +150,18 @@ def _recent_rated_tickets():
 @require_safe
 def directory(request):
     return _directory(request)
+
+
+@flag_required("marketplace")
+@require_safe
+def expert(request, pk):
+    """A shareable page for a verified consultant."""
+    profile = get_object_or_404(ConsultantProfile.public(), pk=pk)
+    ratings = Rating.objects.filter(ticket__consultant=profile, visibility=Rating.Visibility.PUBLIC)
+    rating = ratings.aggregate(count=Count("pk"), average=Avg("stars"))
+    return render(request, "consultants/expert.html", {
+        "profile": profile, "rating": rating, "reviews": _recent_rated_tickets(profile),
+    })
 
 
 @flag_required("marketplace")
