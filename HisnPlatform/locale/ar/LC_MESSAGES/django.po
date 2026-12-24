@@ -8153,6 +8153,12 @@ msgstr "الأسبوع 1"
 msgid "Week 10"
 msgstr "الأسبوع 10"
 
+msgid "Week 11"
+msgstr "الأسبوع 11"
+
+msgid "A focused follow-up phishing practice: HR clicked the most, while IT reported almost every message."
+msgstr "تدريب تصيّد إضافي أكثر تركيزًا: كان موظفو الموارد البشرية الأكثر ضغطًا على الرابط، بينما أبلغ موظفو تقنية المعلومات عن كل الرسائل تقريبًا."
+
 msgid "Week 2"
 msgstr "الأسبوع 2"
 
