@@ -6,10 +6,30 @@
 {% block app_content %}
   <h1 class="h3 text-danger">{% translate "Delete workspace" %}</h1>
   <p>{% blocktranslate with name=workspace.name %}This permanently deletes <strong>{{ name }}</strong> and everything in it. It cannot be undone.{% endblocktranslate %}</p>
-  <form method="post" novalidate class="col-md-6">
-    {% csrf_token %}
-    {% include "partials/_form.html" %}
-    <button class="btn btn-danger" type="submit">{% translate "Delete permanently" %}</button>
-    <a class="btn btn-link" href="{% url 'organizations:settings' %}">{% translate "Cancel" %}</a>
-  </form>
+  <p>{% translate "HISN keeps payment and payout records as accounting and tax rules require. Ratings you gave stay on the consultant's profile." %}</p>
+  {% if unsettled %}
+    <div class="alert alert-warning" role="alert" data-unsettled>
+      <p class="fw-semibold">{% translate "You cannot delete this workspace yet. These consultations are not settled:" %}</p>
+      <ul>
+        {% for ticket in unsettled %}
+          <li class="text-break">
+            <a class="alert-link" href="{% url 'tickets:detail' ticket.pk %}">{{ ticket.title }}</a><br>
+            {% if ticket.payout %}{% translate "HISN has not finished paying the consultant. You do not need to do anything." %}
+            {% elif ticket.status == "disputed" or ticket.status == "escalated" %}{% translate "Customer service is reviewing this ticket." %}
+            {% elif ticket.status == "quoted" %}{% translate "A payment was started. Pay the quote or cancel the ticket." %}
+            {% else %}{% translate "The consultation is still open. Close it once the work is done." %}{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="mb-0">{% translate "You can delete the workspace once they are settled. If something is stuck, we can help." %} <a class="alert-link" href="{% url 'core:contact' %}">{% translate "Contact us" %}</a></p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'organizations:settings' %}">{% translate "Workspace settings" %}</a>
+  {% else %}
+    <form method="post" novalidate class="col-md-6">
+      {% csrf_token %}
+      {% include "partials/_form.html" %}
+      <button class="btn btn-danger" type="submit">{% translate "Delete permanently" %}</button>
+      <a class="btn btn-link" href="{% url 'organizations:settings' %}">{% translate "Cancel" %}</a>
+    </form>
+  {% endif %}
 {% endblock %}

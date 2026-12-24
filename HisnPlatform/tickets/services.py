@@ -35,6 +35,7 @@ TRANSITIONS = {
     },
 }
 MESSAGE_STATES = (Ticket.Status.IN_PROGRESS, Ticket.Status.RESOLVED)
+FINISHED = (Ticket.Status.CLOSED, Ticket.Status.DECLINED, Ticket.Status.CANCELLED, Ticket.Status.REFUNDED)
 
 
 def add_message(ticket, actor, by_consultant, body):
@@ -157,3 +158,28 @@ def _notify_escalation(ticket, reason):
         }
         for email in sorted(emails):
             transaction.on_commit(partial(send_mail, subject, body, settings.DEFAULT_FROM_EMAIL, [email]), robust=True)
+
+
+def unsettled_tickets(organization):
+    """Consultations whose money is not settled yet. The workspace cannot be deleted before they are."""
+    return Ticket.objects.filter(organization=organization).filter(
+        Q(payment__isnull=False) & ~Q(status__in=FINISHED)
+        | Q(payout__status__in=[Payout.Status.OWED, Payout.Status.SENDING])
+    ).select_related("payout")
+
+
+def detach_settled_tickets(organization, actor):
+    """Before a workspace is deleted, keep the tickets that hold money records or a rating, without their content.
+
+    Everything else in the workspace, including tickets that never reached payment, goes with it.
+    """
+    kept = list(Ticket.objects.filter(organization=organization).filter(
+        Q(payment__isnull=False) | Q(payout__isnull=False) | Q(refund__isnull=False) | Q(rating__isnull=False)))
+    TicketMessage.objects.filter(ticket__in=kept).delete()
+    for ticket in kept:
+        ticket.organization = None
+        ticket.title = f"#{ticket.pk}"
+        ticket.dispute_reason = ""
+        ticket.save(update_fields=["organization", "title", "dispute_reason"])
+        # The only remaining link between a payment and the company that made it.
+        audit(None, actor, "marketplace.ticket.detached", ticket.pk, workspace=organization.name)

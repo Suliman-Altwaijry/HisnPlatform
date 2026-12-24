@@ -1778,11 +1778,6 @@ msgstr "تُعاد تهيئة مساحة العرض التجريبي بأمر ا
 msgid "Cancel the paid subscription before deleting the workspace."
 msgstr "ألغِ الاشتراك المدفوع قبل حذف المساحة."
 
-#: organizations/views.py:220
-#, python-format
-msgid "%(name)s and all of its data were deleted."
-msgstr "حُذفت %(name)s وكل بياناتها."
-
 #: reports/apps.py:7 templates/partials/_app_nav.html:31
 #: templates/reports/detail.html:8 templates/reports/index.html:4
 #: templates/reports/index.html:8
@@ -3623,6 +3618,45 @@ msgid ""
 "This permanently deletes <strong>%(name)s</strong> and everything in it. It "
 "cannot be undone."
 msgstr "سيُحذف <strong>%(name)s</strong> وكل ما فيه نهائيًا. لا يمكن التراجع."
+
+msgid "HISN keeps payment and payout records as accounting and tax rules require. Ratings you gave stay on the consultant's profile."
+msgstr "يحتفظ حصن بسجلات المدفوعات والتحويلات وفق ما تقتضيه الأنظمة المحاسبية والضريبية. وتبقى تقييماتك في ملف المستشار."
+
+msgid "You cannot delete this workspace yet. These consultations are not settled:"
+msgstr "لا يمكنك حذف هذه المساحة بعد. لم تكتمل تسوية هذه الاستشارات:"
+
+msgid "HISN has not finished paying the consultant. You do not need to do anything."
+msgstr "لم يُكمل حصن تحويل مستحقات المستشار بعد. لا يلزمك فعل أي شيء."
+
+msgid "A payment was started. Pay the quote or cancel the ticket."
+msgstr "بدأت عملية دفع ولم تكتمل. ادفع السعر أو ألغِ التذكرة."
+
+msgid "The consultation is still open. Close it once the work is done."
+msgstr "ما زالت الاستشارة مفتوحة. أغلقها بعد انتهاء العمل."
+
+msgid "You can delete the workspace once they are settled. If something is stuck, we can help."
+msgstr "يمكنك حذف المساحة بعد تسوية هذه الاستشارات. وإذا تعثّر شيء، يمكننا مساعدتك."
+
+msgid "Deleted workspace"
+msgstr "مساحة عمل محذوفة"
+
+msgid "The company deleted its workspace, and this conversation with it. HISN keeps the payment and payout records."
+msgstr "حذفت الشركة مساحة عملها، وحُذفت معها هذه المحادثة. يحتفظ حصن بسجلات المدفوعات والتحويلات."
+
+#, python-format
+msgid "“%(escaped_object)s” cannot be deleted yet:"
+msgstr "لا يمكن حذف «%(escaped_object)s» بعد:"
+
+msgid "Payment, payout and refund records and ratings are kept. Their tickets appear in the list below, but they stay without a title, messages or a link to the workspace."
+msgstr "تبقى سجلات المدفوعات والتحويلات والاستردادات والتقييمات. تظهر تذاكرها في القائمة أدناه، لكنها تبقى دون عنوان أو رسائل أو ارتباط بالمساحة."
+
+#, python-format
+msgid "Ticket #%(id)s “%(title)s”, consultant payout: %(status)s"
+msgstr "التذكرة #%(id)s «%(title)s»، مستحقات المستشار: %(status)s"
+
+#, python-format
+msgid "Ticket #%(id)s “%(title)s”: %(status)s"
+msgstr "التذكرة #%(id)s «%(title)s»: %(status)s"
 
 #: templates/organizations/delete.html:12
 msgid "Delete permanently"

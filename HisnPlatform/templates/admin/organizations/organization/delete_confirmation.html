@@ -1,0 +1,12 @@
+{% extends "admin/delete_confirmation.html" %}
+{% load i18n %}
+
+{% block delete_protected %}
+  <p>{% blocktranslate %}“{{ escaped_object }}” cannot be deleted yet:{% endblocktranslate %}</p>
+  <ul id="deleted-objects">{{ protected|unordered_list }}</ul>
+{% endblock %}
+
+{% block delete_confirm %}
+  <p>{% translate "Payment, payout and refund records and ratings are kept. Their tickets appear in the list below, but they stay without a title, messages or a link to the workspace." %}</p>
+  {{ block.super }}
+{% endblock %}

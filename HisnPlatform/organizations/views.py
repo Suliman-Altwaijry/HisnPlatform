@@ -11,7 +11,9 @@ from django.views.decorators.http import require_POST
 
 from billing import entitlements
 from notifications.email import send_templated_email
+from tickets.services import unsettled_tickets
 
+from . import services
 from .forms import DeleteWorkspaceForm, InvitationForm, OrganizationForm, OrganizationSettingsForm, RoleForm
 from .models import Invitation, Membership, Organization, Role
 from .tenancy import (
@@ -214,18 +216,21 @@ def delete_workspace(request):
         messages.error(request, _("The demo workspace is reset with the demo command instead."))
         return redirect("organizations:settings")
     form = DeleteWorkspaceForm(request.POST or None, organization=organization)
+    status = 200
     if request.method == "POST" and form.is_valid():
-        if organization.subscriptions.filter(synthetic=False, status__in=["active", "trialing", "past_due"],
-                                             cancel_at_period_end=False).exists():
+        if services.has_running_plan(organization):
             messages.error(request, _("Cancel the paid subscription before deleting the workspace."))
             return redirect("billing:index")
         name = organization.name
-        audit(None, request.user, "workspace.deleted", name)
-        organization.delete()
-        request.session.pop(SESSION_KEY, None)
-        messages.success(request, _("%(name)s and all of its data were deleted.") % {"name": name})
-        return redirect("core:overview")
-    return render(request, "organizations/delete.html", {"form": form})
+        unsettled = services.delete_workspace(organization, request.user)
+        if not unsettled:
+            request.session.pop(SESSION_KEY, None)
+            messages.success(request, _("%(name)s was deleted.") % {"name": name})
+            return redirect("core:overview")
+        status = 409
+    else:
+        unsettled = unsettled_tickets(organization)
+    return render(request, "organizations/delete.html", {"form": form, "unsettled": unsettled}, status=status)
 
 
 @owner_required

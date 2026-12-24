@@ -45,6 +45,7 @@
       </form>
     {% endif %}
     <h2 class="h5">{% translate "Conversation" %}</h2>
+    {% if not ticket.organization_id %}<p>{% translate "The company deleted its workspace, and this conversation with it. HISN keeps the payment and payout records." %}</p>{% endif %}
     <ol class="list-group mb-4">
       {% for entry in thread %}
         <li class="list-group-item">

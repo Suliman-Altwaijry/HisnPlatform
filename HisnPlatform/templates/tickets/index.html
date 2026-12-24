@@ -24,7 +24,7 @@
       <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="min-w-0">
           <a href="{% if user.is_consultant %}{% url 'consultants:consultant_tickets:detail' ticket.pk %}{% else %}{% url 'tickets:detail' ticket.pk %}{% endif %}" class="fw-semibold text-break">{{ ticket.title }}</a>
-          <div class="small text-body-secondary">{% if user.is_consultant %}{{ ticket.organization.name }}{% else %}{% include "consultants/_avatar.html" with consultant=ticket.consultant size="sm" decorative=True %} {{ ticket.consultant.display_name }}{% endif %} · <time datetime="{{ ticket.updated_at|date:'c' }}">{{ ticket.updated_at|date:"j M" }}</time></div>
+          <div class="small text-body-secondary">{% if user.is_consultant %}{{ ticket.client_name }}{% else %}{% include "consultants/_avatar.html" with consultant=ticket.consultant size="sm" decorative=True %} {{ ticket.consultant.display_name }}{% endif %} · <time datetime="{{ ticket.updated_at|date:'c' }}">{{ ticket.updated_at|date:"j M" }}</time></div>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
           {% if ticket.pk in waiting %}<span class="badge text-bg-danger" data-waiting>{% translate "Your turn" %}</span>{% endif %}

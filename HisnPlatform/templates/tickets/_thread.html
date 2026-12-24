@@ -17,5 +17,5 @@
     {% endif %}
   </article>
 {% empty %}
-  <p class="text-muted-hisn small mb-0">{% translate "No messages yet." %}</p>
+  <p class="text-muted-hisn small mb-0">{% if ticket.organization_id %}{% translate "No messages yet." %}{% else %}{% translate "The company deleted its workspace, and this conversation with it. HISN keeps the payment and payout records." %}{% endif %}</p>
 {% endfor %}

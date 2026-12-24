@@ -27,7 +27,8 @@ class Ticket(models.Model):
         COMPANY = "company", _("The workspace reply deadline passed.")
         CONFIRMATION = "confirmation", _("The workspace confirmation deadline passed.")
 
-    organization = models.ForeignKey("organizations.Organization", on_delete=models.CASCADE)
+    # Empty only after the workspace was deleted: the ticket then stays to hold its payment and payout records.
+    organization = models.ForeignKey("organizations.Organization", null=True, on_delete=models.CASCADE)
     consultant = models.ForeignKey("consultants.ConsultantProfile", on_delete=models.PROTECT)
     opened_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
     finding = models.ForeignKey("findings.Finding", null=True, blank=True, on_delete=models.SET_NULL)
@@ -51,6 +52,10 @@ class Ticket(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def client_name(self):
+        return self.organization.name if self.organization else _("Deleted workspace")
 
     @property
     def is_paid(self):

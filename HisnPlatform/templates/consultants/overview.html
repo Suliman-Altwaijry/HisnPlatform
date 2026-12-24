@@ -71,7 +71,7 @@
       <ul class="list-group list-group-flush">
         {% for ticket in recent %}
           <li class="list-group-item px-0 d-flex flex-wrap justify-content-between gap-2">
-            <div class="min-w-0"><a class="text-break" href="{% url 'consultants:consultant_tickets:detail' ticket.pk %}">{{ ticket.title }}</a> <span class="small text-muted-hisn">· {{ ticket.organization.name }}</span></div>
+            <div class="min-w-0"><a class="text-break" href="{% url 'consultants:consultant_tickets:detail' ticket.pk %}">{{ ticket.title }}</a> <span class="small text-muted-hisn">· {{ ticket.client_name }}</span></div>
             <span class="badge text-bg-secondary">{{ ticket.get_status_display }}</span>
           </li>
         {% empty %}

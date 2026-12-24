@@ -13,7 +13,7 @@
       {% for item in items %}
         <a href="{% url route item.pk %}"{% if item.pk == ticket.pk %} aria-current="page"{% endif %} data-conversation="{{ item.pk }}">
           <span class="who">
-            <span class="text-truncate">{% if by_consultant %}{{ item.organization.name }}{% else %}{{ item.consultant.display_name }}{% endif %}</span>
+            <span class="text-truncate">{% if by_consultant %}{{ item.client_name }}{% else %}{{ item.consultant.display_name }}{% endif %}</span>
             {% if item.pk in waiting %}<span class="chat-dot" title="{% translate 'Your turn' %}"><span class="visually-hidden">{% translate "Your turn" %}</span></span>{% endif %}
           </span>
           <span class="d-block small text-break">{{ item.title }}</span>
@@ -28,7 +28,7 @@
         <div class="min-w-0">
           <h2 class="h5 mb-1 text-break" id="chatTitle">{{ ticket.title }}</h2>
           <p class="small text-muted-hisn mb-0">
-            {% if by_consultant %}{{ ticket.organization.name }}{% else %}{{ ticket.consultant.display_name }}{% endif %}
+            {% if by_consultant %}{{ ticket.client_name }}{% else %}{{ ticket.consultant.display_name }}{% endif %}
             · <span class="badge text-bg-secondary">{{ ticket.get_status_display }}</span>
             {% if ticket.quote_halalas %} · {% riyal ticket.quote_halalas|sar %}{% endif %}
           </p>
