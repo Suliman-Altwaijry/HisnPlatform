@@ -95,7 +95,25 @@ def sync_plans(subscription, data):
         subscription.save(update_fields=fields)
 
 
+def retire_test_subscriptions(organization=None):
+    """In live mode, end subscriptions bought with test cards: the live key cannot see them, so they would
+    keep a paid plan for free and block a real payment."""
+    if settings.MOYASAR_ENVIRONMENT != "live":
+        return 0
+    stale = Subscription.objects.filter(live=False, synthetic=False, status__in=[
+        "initiated", "trialing", "active", "past_due", "paused"
+    ])
+    if organization is not None:
+        stale = stale.filter(organization=organization)
+    count = 0
+    for subscription in stale:
+        apply_status(subscription, Subscription.Status.EXPIRED)
+        count += 1
+    return count
+
+
 def reconcile_open():
+    retire_test_subscriptions()
     count = 0
     for subscription in Subscription.objects.filter(synthetic=False, status__in=[
         "initiated", "trialing", "active", "past_due", "paused"

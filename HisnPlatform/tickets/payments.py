@@ -52,8 +52,14 @@ def start_checkout(ticket, actor, return_url, back_url):
     if not moyasar.is_configured():
         raise moyasar.MoyasarError("not_configured")
     payment = getattr(ticket, "payment", None)
+    checkout = None
     if payment:
-        checkout = _fetch_checkout(payment, ticket)
+        try:
+            checkout = _fetch_checkout(payment, ticket)
+        except moyasar.MoyasarError as error:
+            if error.code != "not_found":  # A checkout made with the test key does not exist for the live key.
+                raise
+    if checkout:
         if checkout.get("status") == "open":
             return payment.checkout_url
         if checkout.get("status") not in UNPAYABLE:

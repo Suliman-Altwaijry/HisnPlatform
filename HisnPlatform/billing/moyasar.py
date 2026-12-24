@@ -28,8 +28,8 @@ def is_configured(plan_code=None):
     key = settings.MOYASAR_SECRET_KEY
     if not key or not key.startswith(("sk_test_", "sk_live_")):
         return False
-    if settings.MOYASAR_ENVIRONMENT == "test" and not key.startswith("sk_test_"):
-        return False
+    if not key.startswith("sk_live_" if settings.MOYASAR_ENVIRONMENT == "live" else "sk_test_"):
+        return False  # The key and the mode must match, or every webhook is ignored as the wrong mode.
     if not settings.MOYASAR_WEBHOOK_SECRET:
         return False
     return bool(provider_plan_id(plan_code)) if plan_code else True
@@ -78,6 +78,11 @@ def fetch_subscription(provider_id):
 
 def cancel_subscription(provider_id):
     return _request("PUT", f"/subscriptions/{provider_id}/cancel", json={"at_period_end": True})
+
+
+def abandon_subscription(provider_id):
+    """End a sign-up nobody paid for. Moyasar gives back a payment that arrives afterwards."""
+    return _request("PUT", f"/subscriptions/{provider_id}/cancel", json={"at_period_end": False})
 
 
 def change_subscription_plan(provider_id, plan_code):
